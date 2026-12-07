@@ -3,208 +3,391 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>I am CodeFox — Developer &amp; Builder</title>
-<meta name="description" content="I am CodeFox — Full-stack web developer, creative systems builder, and creator of Paradox Web Hub &amp; Geometry Dash Level Editor." />
-<meta name="theme-color" content="#040914" />
+<title>I am CodeFox — BlueFox's Den | Developer &amp; Discord Mod</title>
+<meta name="description" content="Welcome to the BlueFox's Den. I am CodeFox — Full-stack developer, Discord Mod, and creator of Paradox Web Hub, Geometry Dash Level Editor &amp; Flight Simulator." />
+<meta name="theme-color" content="#020712" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
 <style>
-:root{--bg:#040914;--card:rgba(10,22,42,.8);--card-h:rgba(14,30,56,.94);--bd:rgba(56,189,248,.18);--bd-s:rgba(0,229,255,.5);--txt:#f0f9ff;--sub:#94a9c9;--mut:#5c7396;--ice:#bae6fd;--cyan:#00e5ff;--blue:#38bdf8;--roy:#0284c7;--disc:#5865f2}
+:root{
+  --bg:#020611;--bg2:#050d1e;--rock:#060c18;--rock2:#0b1528;
+  --card:rgba(8,19,38,.76);--card-h:rgba(12,28,54,.92);
+  --bd:rgba(56,189,248,.18);--bd-s:rgba(0,229,255,.52);
+  --txt:#f0f9ff;--sub:#94adc9;--mut:#5e789c;
+  --ice:#bae6fd;--cyan:#00e5ff;--blue:#38bdf8;--roy:#0284c7;--disc:#5865f2;--mod:#38bdf8;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;background:var(--bg);color:var(--txt)}
-body{font-family:Inter,-apple-system,sans-serif;background:var(--bg);color:var(--txt);line-height:1.65;overflow-x:hidden;min-height:100vh}
-#ember-canvas{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
-.orb{position:fixed;border-radius:50%;filter:blur(115px);pointer-events:none;z-index:0;opacity:.5}
-.o1{width:540px;height:540px;top:-150px;right:-100px;background:radial-gradient(circle,rgba(0,229,255,.3),transparent 70%)}
-.o2{width:500px;height:500px;bottom:-130px;left:-120px;background:radial-gradient(circle,rgba(37,99,235,.28),transparent 70%)}
-header{position:sticky;top:16px;z-index:50;padding:0 20px;margin-top:16px}
-.nav-bar{max-width:1080px;margin:0 auto;padding:12px 22px;border-radius:999px;background:rgba(6,13,26,.84);backdrop-filter:blur(16px);border:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;gap:16px;box-shadow:0 10px 32px rgba(0,0,0,.55)}
-.brand{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--txt);font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:1.15rem;letter-spacing:-.02em}
-.brand-code{font-family:"JetBrains Mono",monospace;color:var(--cyan);font-size:.95rem}
+body{
+  font-family:Inter,-apple-system,sans-serif;
+  background:radial-gradient(ellipse 90% 60% at 50% 0%,rgba(8,36,74,.55),transparent 65%),
+             radial-gradient(ellipse 70% 50% at 50% 100%,rgba(4,24,54,.6),transparent 70%),
+             var(--bg);
+  color:var(--txt);line-height:1.65;overflow-x:hidden;min-height:100vh;
+}
+#den-canvas{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
+.orb{position:fixed;border-radius:50%;filter:blur(120px);pointer-events:none;z-index:0;opacity:.48;animation:orbFloat 14s ease-in-out infinite alternate}
+.o1{width:560px;height:560px;top:-160px;right:-100px;background:radial-gradient(circle,rgba(0,229,255,.32),transparent 70%)}
+.o2{width:520px;height:520px;bottom:-150px;left:-120px;background:radial-gradient(circle,rgba(37,99,235,.32),transparent 70%);animation-delay:-5s}
+.o3{width:400px;height:400px;top:42%;left:45%;background:radial-gradient(circle,rgba(14,165,233,.16),transparent 70%);animation-delay:-9s}
+@keyframes orbFloat{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(24px,-18px,0) scale(1.08)}}
+
+/* BlueFox's Den Cave Frames */
+.cave-frame{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}
+.cave-vignette{
+  position:absolute;inset:0;
+  box-shadow:inset 0 0 90px 24px rgba(1,4,12,.92),inset 0 0 28px 6px rgba(0,180,255,.08);
+}
+.cave-top{position:absolute;top:-2px;left:0;width:100%;height:78px;filter:drop-shadow(0 8px 18px rgba(0,229,255,.12))}
+.cave-bot{position:absolute;bottom:-2px;left:0;width:100%;height:56px;filter:drop-shadow(0 -6px 16px rgba(0,229,255,.1))}
+.cave-side{position:absolute;top:0;height:100%;width:44px;opacity:.92}
+.cave-left{left:-2px}
+.cave-right{right:-2px;transform:scaleX(-1)}
+.crystal{animation:cPulse 4.6s ease-in-out infinite alternate}
+.crystal.c2{animation-delay:-2.1s}
+@keyframes cPulse{0%{opacity:.55;filter:drop-shadow(0 0 4px #00e5ff)}100%{opacity:1;filter:drop-shadow(0 0 12px #00e5ff)}}
+
+header{position:sticky;top:18px;z-index:50;padding:0 24px;margin-top:26px}
+.nav-bar{
+  max-width:1080px;margin:0 auto;padding:11px 22px;border-radius:999px;
+  background:rgba(4,11,24,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border:1px solid rgba(56,189,248,.22);display:flex;align-items:center;justify-content:space-between;gap:16px;
+  box-shadow:0 12px 36px rgba(0,0,0,.6),0 0 24px rgba(0,229,255,.08);
+  transition:border-color .35s var(--ease),box-shadow .35s var(--ease);
+}
+.nav-bar:hover{border-color:rgba(0,229,255,.4);box-shadow:0 14px 40px rgba(0,0,0,.65),0 0 30px rgba(0,229,255,.14)}
+.brand{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:var(--txt);font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:1.12rem;letter-spacing:-.02em}
+.brand-code{font-family:"JetBrains Mono",monospace;color:var(--cyan);font-size:.95rem;text-shadow:0 0 12px rgba(0,229,255,.55)}
 .brand b{color:var(--cyan)}
-.nav-links{display:flex;gap:6px;list-style:none}
-.nav-links a{color:var(--sub);text-decoration:none;font-size:.9rem;font-weight:500;padding:7px 14px;border-radius:999px;transition:.2s}
-.nav-links a:hover{color:var(--txt);background:rgba(56,189,248,.1)}
-.nav-cta{padding:8px 16px;border-radius:999px;font-size:.86rem;font-weight:700;color:#031120;background:linear-gradient(135deg,var(--ice),var(--cyan),var(--blue));border:none;cursor:pointer;box-shadow:0 4px 18px rgba(0,229,255,.35)}
-main{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 24px 96px}
-section{padding-top:84px}
-.hero{padding-top:64px;display:grid;grid-template-columns:1.2fr .88fr;gap:44px;align-items:center}
-.pill{display:inline-flex;align-items:center;gap:9px;padding:6px 14px;border-radius:999px;background:rgba(0,229,255,.09);border:1px solid rgba(0,229,255,.3);color:var(--cyan);font-family:"JetBrains Mono",monospace;font-size:.78rem;margin-bottom:20px}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
-.hero h1{font-family:"Space Grotesk",sans-serif;font-size:clamp(2.9rem,6vw,4.6rem);line-height:1.06;letter-spacing:-.03em;margin-bottom:18px}
-.grad{background:linear-gradient(125deg,#e0f7ff,var(--cyan) 42%,var(--blue) 78%,#60a5fa);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{font-size:1.12rem;color:var(--sub);max-width:580px;margin-bottom:28px}
+.den-tag{font-family:"JetBrains Mono",monospace;font-size:.68rem;padding:2px 8px;border-radius:999px;background:rgba(0,229,255,.1);border:1px solid rgba(0,229,255,.28);color:var(--ice);letter-spacing:.04em}
+.nav-links{display:flex;gap:4px;list-style:none}
+.nav-links a{color:var(--sub);text-decoration:none;font-size:.88rem;font-weight:500;padding:7px 14px;border-radius:999px;transition:color .25s var(--ease),background .25s var(--ease)}
+.nav-links a:hover{color:var(--txt);background:rgba(0,229,255,.1)}
+.nav-cta{
+  padding:8px 16px;border-radius:999px;font-size:.84rem;font-weight:700;color:#02101f;
+  background:linear-gradient(135deg,var(--ice),var(--cyan),var(--blue));border:none;cursor:pointer;
+  box-shadow:0 4px 18px rgba(0,229,255,.32);transition:transform .28s var(--ease),box-shadow .28s var(--ease);
+}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 8px 26px rgba(0,229,255,.5)}
+
+main{position:relative;z-index:10;max-width:1080px;margin:0 auto;padding:0 30px 110px}
+section{padding-top:86px}
+.hero{padding-top:58px;display:grid;grid-template-columns:1.18fr .9fr;gap:42px;align-items:center}
+
+/* Smooth Scroll Reveal */
+.reveal{opacity:0;transform:translateY(26px) scale(.985);transition:opacity .75s var(--ease),transform .75s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+
+.pill-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.pill{
+  display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;
+  background:rgba(0,229,255,.08);border:1px solid rgba(0,229,255,.32);color:var(--cyan);
+  font-family:"JetBrains Mono",monospace;font-size:.75rem;backdrop-filter:blur(8px);
+}
+.pill.mod-pill{background:rgba(88,101,242,.16);border-color:rgba(129,140,248,.48);color:#c7d2fe}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan);animation:dotPing 2.4s ease-in-out infinite}
+@keyframes dotPing{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.3);opacity:.65}}
+
+.hero h1{font-family:"Space Grotesk",sans-serif;font-size:clamp(2.7rem,5.8vw,4.45rem);line-height:1.06;letter-spacing:-.03em;margin-bottom:18px}
+.grad{background:linear-gradient(125deg,#e0f7ff,var(--cyan) 42%,var(--blue) 76%,#818cf8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:1.08rem;color:var(--sub);max-width:580px;margin-bottom:28px}
 .lead strong{color:var(--txt)}
 .actions{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:32px}
-.btn-p{display:inline-flex;align-items:center;gap:10px;padding:13px 24px;border-radius:12px;background:linear-gradient(135deg,var(--cyan),var(--roy));color:#03101f;font-weight:700;text-decoration:none;border:none;cursor:pointer;box-shadow:0 10px 28px rgba(0,229,255,.34)}
-.btn-s{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:12px;background:rgba(56,189,248,.07);border:1px solid rgba(56,189,248,.24);color:var(--txt);font-weight:600;text-decoration:none;cursor:pointer}
-.stats{display:flex;flex-wrap:wrap;gap:28px;padding-top:20px;border-top:1px solid rgba(56,189,248,.14)}
-.sv{font-family:"Space Grotesk",sans-serif;font-size:1.55rem;font-weight:700;display:block}
+.btn-p,.btn-s{
+  display:inline-flex;align-items:center;gap:9px;padding:13px 23px;border-radius:13px;
+  font-weight:700;text-decoration:none;cursor:pointer;transition:transform .28s var(--ease),box-shadow .28s var(--ease),border-color .28s var(--ease),background .28s var(--ease);
+}
+.btn-p{background:linear-gradient(135deg,var(--cyan),var(--roy));color:#02101f;border:none;box-shadow:0 10px 28px rgba(0,229,255,.32)}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(0,229,255,.48)}
+.btn-s{background:rgba(56,189,248,.07);border:1px solid rgba(56,189,248,.26);color:var(--txt);font-weight:600}
+.btn-s:hover{transform:translateY(-2px);border-color:var(--cyan);background:rgba(0,229,255,.12);box-shadow:0 10px 26px rgba(0,229,255,.15)}
+
+.stats{display:flex;flex-wrap:wrap;gap:28px;padding-top:20px;border-top:1px solid rgba(56,189,248,.16)}
+.sv{font-family:"Space Grotesk",sans-serif;font-size:1.5rem;font-weight:700;display:block}
 .sv span{color:var(--cyan)}
-.sl{font-size:.8rem;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
-.code-card{border-radius:22px;background:linear-gradient(165deg,rgba(11,27,52,.92),rgba(5,11,23,.97));border:1px solid rgba(0,229,255,.34);overflow:hidden;box-shadow:0 22px 65px -12px rgba(0,200,255,.25)}
-.code-top{background:rgba(56,189,248,.07);padding:12px 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(56,189,248,.14);font-family:"JetBrains Mono",monospace;font-size:.76rem;color:var(--mut)}
-.code-body{padding:22px 24px;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.8;color:#cbd5e1}
-.ck{color:#7dd3fc}.cs{color:#67e8f9}.cn{color:#38bdf8}.cm{color:#5c7396}
-.id-box{margin:0 20px 20px;background:rgba(4,9,20,.8);border:1px solid rgba(56,189,248,.16);border-radius:14px;padding:12px 16px;font-family:"JetBrains Mono",monospace;font-size:.8rem}
-.id-r{display:flex;justify-content:space-between;padding:4px 0}
+.sl{font-size:.78rem;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+
+/* Interactive Cave Spotlight Cards */
+.card,.code-card,.term,.cban{position:relative;overflow:hidden}
+.card::before,.code-card::before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s var(--ease);
+  background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgba(0,229,255,.13),transparent 60%);
+}
+.card:hover::before,.code-card:hover::before{opacity:1}
+
+.code-card{
+  border-radius:22px;background:linear-gradient(165deg,rgba(9,24,48,.92),rgba(4,10,22,.96));
+  border:1px solid rgba(0,229,255,.34);
+  box-shadow:0 24px 68px -12px rgba(0,200,255,.24),inset 0 1px 0 rgba(186,230,253,.14);
+  transition:transform .4s var(--ease),border-color .4s var(--ease),box-shadow .4s var(--ease);
+}
+.code-card:hover{transform:translateY(-4px);border-color:rgba(0,229,255,.58);box-shadow:0 28px 75px -10px rgba(0,229,255,.32)}
+.code-top{background:rgba(56,189,248,.07);padding:12px 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(56,189,248,.14);font-family:"JetBrains Mono",monospace;font-size:.75rem;color:var(--mut)}
+.code-body{padding:20px 24px;font-family:"JetBrains Mono",monospace;font-size:.83rem;line-height:1.82;color:#cbd5e1}
+.ck{color:#7dd3fc}.cs{color:#67e8f9}.cn{color:#38bdf8}.cm{color:#5c7396}.cp{color:#a5b4fc}
+.id-box{margin:0 20px 20px;background:rgba(3,8,18,.82);border:1px solid rgba(56,189,248,.18);border-radius:14px;padding:12px 16px;font-family:"JetBrains Mono",monospace;font-size:.79rem}
+.id-r{display:flex;justify-content:space-between;align-items:center;padding:4px 0}
 .id-r span:first-child{color:var(--mut)}
-.id-r a{color:var(--txt);text-decoration:none}
-.eye{font-family:"JetBrains Mono",monospace;font-size:.8rem;text-transform:uppercase;letter-spacing:.14em;color:var(--cyan);display:block;margin-bottom:8px}
+.id-r a{color:var(--txt);text-decoration:none;transition:color .2s}
+.id-r a:hover{color:var(--cyan)}
+
+/* Cave Section Divider */
+.cavern-div{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+.cavern-div::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(0,229,255,.38),transparent)}
+.eye{font-family:"JetBrains Mono",monospace;font-size:.78rem;text-transform:uppercase;letter-spacing:.14em;color:var(--cyan);display:inline-flex;align-items:center;gap:8px}
 .st{font-family:"Space Grotesk",sans-serif;font-size:clamp(1.85rem,3.5vw,2.4rem);margin-bottom:12px}
-.ss{color:var(--sub);max-width:640px;margin-bottom:32px}
+.ss{color:var(--sub);max-width:650px;margin-bottom:32px}
+
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:22px;padding:28px;backdrop-filter:blur(14px);transition:.25s}
-.card:hover{border-color:var(--bd-s);background:var(--card-h)}
-.card p{color:var(--sub);font-size:.95rem}
+.card{
+  background:var(--card);border:1px solid var(--bd);border-radius:22px;padding:28px;
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  box-shadow:0 12px 32px rgba(0,0,0,.35),inset 0 1px 0 rgba(186,230,253,.06);
+  transition:transform .38s var(--ease),border-color .38s var(--ease),background .38s var(--ease),box-shadow .38s var(--ease);
+}
+.card:hover{transform:translateY(-5px);border-color:var(--bd-s);background:var(--card-h);box-shadow:0 20px 44px rgba(0,0,0,.48),0 0 28px rgba(0,229,255,.12)}
+.card h3{font-family:"Space Grotesk",sans-serif;font-size:1.2rem;margin-bottom:8px}
+.card p{color:var(--sub);font-size:.94rem}
 .card p+p{margin-top:14px}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.tag{font-family:"JetBrains Mono",monospace;font-size:.76rem;padding:5px 10px;border-radius:7px;background:rgba(0,229,255,.08);border:1px solid rgba(56,189,248,.2);color:#e0f2fe}
-.term{background:#050b17;border:1px solid rgba(0,229,255,.3);border-radius:22px;display:flex;flex-direction:column;overflow:hidden}
-.th{background:rgba(56,189,248,.06);padding:11px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(56,189,248,.12);font-family:"JetBrains Mono",monospace;font-size:.76rem;color:var(--mut)}
+.tag{font-family:"JetBrains Mono",monospace;font-size:.75rem;padding:5px 10px;border-radius:8px;background:rgba(0,229,255,.08);border:1px solid rgba(56,189,248,.22);color:#e0f2fe;transition:border-color .25s,background .25s}
+.tag:hover{border-color:var(--cyan);background:rgba(0,229,255,.16)}
+.tag.mod{background:rgba(88,101,242,.18);border-color:rgba(129,140,248,.42);color:#e0e7ff}
+
+.term{
+  background:rgba(3,9,20,.92);border:1px solid rgba(0,229,255,.32);border-radius:22px;
+  display:flex;flex-direction:column;box-shadow:0 16px 42px rgba(0,0,0,.5);
+  transition:border-color .35s var(--ease),box-shadow .35s var(--ease);
+}
+.term:hover{border-color:rgba(0,229,255,.52);box-shadow:0 20px 50px rgba(0,0,0,.55),0 0 26px rgba(0,229,255,.1)}
+.th{background:rgba(56,189,248,.06);padding:11px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(56,189,248,.12);font-family:"JetBrains Mono",monospace;font-size:.75rem;color:var(--mut)}
 .dots{display:flex;gap:7px}.dots i{width:11px;height:11px;border-radius:50%;display:block}
-.tb{padding:16px;font-family:"JetBrains Mono",monospace;font-size:.82rem;height:230px;overflow-y:auto;color:#cbd5e1}
-.tl{margin-bottom:8px;white-space:pre-wrap}
+.tb{padding:16px;font-family:"JetBrains Mono",monospace;font-size:.82rem;height:236px;overflow-y:auto;color:#cbd5e1;scroll-behavior:smooth}
+.tl{margin-bottom:8px;white-space:pre-wrap;animation:fadeLine .28s var(--ease)}
+@keyframes fadeLine{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 .tp{color:var(--blue);font-weight:700}.tc{color:var(--cyan)}
 .tf{display:flex;align-items:center;gap:8px;padding:10px 16px;border-top:1px solid rgba(56,189,248,.1)}
 .ti{flex:1;background:transparent;border:none;outline:none;color:var(--txt);font-family:"JetBrains Mono",monospace;font-size:.84rem}
 .chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 14px}
-.chip{font-family:"JetBrains Mono",monospace;font-size:.72rem;padding:4px 9px;border-radius:6px;border:1px solid rgba(56,189,248,.2);background:rgba(56,189,248,.05);color:var(--sub);cursor:pointer}
-.chip:hover{border-color:var(--cyan);color:var(--cyan)}
+.chip{font-family:"JetBrains Mono",monospace;font-size:.72rem;padding:4px 10px;border-radius:7px;border:1px solid rgba(56,189,248,.22);background:rgba(56,189,248,.06);color:var(--sub);cursor:pointer;transition:.22s var(--ease)}
+.chip:hover{border-color:var(--cyan);color:var(--cyan);transform:translateY(-1px)}
+
 .phead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
-.pbadge{font-family:"JetBrains Mono",monospace;font-size:.73rem;padding:4px 10px;border-radius:999px;background:rgba(0,229,255,.1);border:1px solid rgba(0,229,255,.3);color:var(--cyan)}
+.pbadge{font-family:"JetBrains Mono",monospace;font-size:.72rem;padding:4px 10px;border-radius:999px;background:rgba(0,229,255,.1);border:1px solid rgba(0,229,255,.32);color:var(--cyan)}
 .plist{list-style:none;margin:16px 0;display:grid;gap:6px;font-size:.88rem;color:#cbd5e1}
-.plist li::before{content:"▹ ";color:var(--cyan);font-weight:700}
-.cban{background:linear-gradient(135deg,rgba(10,24,48,.94),rgba(5,12,26,.98));border:1px solid var(--bd-s);border-radius:22px;padding:38px;display:grid;grid-template-columns:1.2fr .9fr;gap:28px;align-items:center}
-.dbox{background:rgba(88,101,242,.14);border:1px solid rgba(88,101,242,.46);border-radius:18px;padding:22px;display:grid;gap:14px}
-.dhandle{font-family:"Space Grotesk",sans-serif;font-size:1.5rem;font-weight:700}
-.dbtn{padding:11px 18px;border-radius:10px;background:var(--disc);color:#fff;font-weight:600;border:none;cursor:pointer}
-footer{position:relative;z-index:1;border-top:1px solid rgba(56,189,248,.12);padding:28px 24px 40px;text-align:center;color:var(--mut);font-size:.88rem}
-.toast{position:fixed;bottom:24px;right:24px;z-index:100;background:rgba(8,18,36,.96);border:1px solid var(--cyan);padding:12px 18px;border-radius:12px;font-size:.88rem;transform:translateY(90px);opacity:0;transition:.28s}
+.plist li::before{content:"◆ ";color:var(--cyan);font-size:.72rem}
+
+.cban{
+  background:linear-gradient(135deg,rgba(8,22,46,.92),rgba(4,10,24,.96));
+  border:1px solid var(--bd-s);border-radius:24px;padding:38px;
+  display:grid;grid-template-columns:1.2fr .9fr;gap:28px;align-items:center;
+  box-shadow:0 22px 60px rgba(0,0,0,.5),0 0 36px rgba(0,229,255,.1);
+}
+.dbox{
+  background:linear-gradient(155deg,rgba(88,101,242,.18),rgba(14,24,52,.72));
+  border:1px solid rgba(129,140,248,.48);border-radius:18px;padding:22px;display:grid;gap:14px;
+}
+.mod-badge{
+  display:inline-flex;align-items:center;gap:6px;width:fit-content;padding:4px 11px;border-radius:999px;
+  background:rgba(88,101,242,.28);border:1px solid rgba(165,180,252,.5);color:#e0e7ff;
+  font-family:"JetBrains Mono",monospace;font-size:.72rem;font-weight:700;
+}
+.dhandle{font-family:"Space Grotesk",sans-serif;font-size:1.55rem;font-weight:700}
+.dbtn{
+  padding:11px 18px;border-radius:11px;background:var(--disc);color:#fff;font-weight:600;border:none;cursor:pointer;
+  transition:transform .25s var(--ease),box-shadow .25s var(--ease),filter .25s;
+}
+.dbtn:hover{transform:translateY(-2px);filter:brightness(1.1);box-shadow:0 8px 22px rgba(88,101,242,.45)}
+
+footer{position:relative;z-index:10;border-top:1px solid rgba(56,189,248,.14);padding:28px 24px 66px;text-align:center;color:var(--mut);font-size:.86rem}
+.toast{
+  position:fixed;bottom:28px;right:28px;z-index:100;background:rgba(6,16,34,.96);border:1px solid var(--cyan);
+  padding:12px 18px;border-radius:13px;font-size:.88rem;box-shadow:0 12px 32px rgba(0,229,255,.22);
+  transform:translateY(90px);opacity:0;transition:transform .35s var(--ease),opacity .35s var(--ease);
+}
 .toast.show{transform:translateY(0);opacity:1}
-@media(max-width:900px){.hero,.grid2,.grid3,.cban{grid-template-columns:1fr}.nav-links{display:none}}
+@media(max-width:900px){
+  .hero,.grid2,.grid3,.cban{grid-template-columns:1fr}
+  .nav-links,.cave-side,.den-tag{display:none}
+  .cave-top{height:48px}.cave-bot{height:34px}
+  main{padding:0 18px 90px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
 </style>
 </head>
 <body>
-<canvas id="ember-canvas" aria-hidden="true"></canvas>
-<div class="orb o1"></div><div class="orb o2"></div>
+<canvas id="den-canvas" aria-hidden="true"></canvas>
+<div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+
+<!-- BlueFox's Den Cave Silhouette & Glowing Crystal Frame -->
+<div class="cave-frame" aria-hidden="true">
+  <div class="cave-vignette"></div>
+  <!-- Top Stalactite Overhang -->
+  <svg class="cave-top" viewBox="0 0 1440 90" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,0 L1440,0 L1440,36 L1395,54 L1365,24 L1320,68 L1285,32 L1235,44 L1190,18 L1135,52 L1095,22 L1040,30 L985,14 L925,26 L860,12 L795,22 L720,10 L650,24 L590,12 L525,28 L465,16 L405,36 L355,20 L300,56 L255,24 L205,46 L155,22 L110,66 L68,30 L34,54 L0,38 Z" fill="#040915" stroke="rgba(0,229,255,0.22)" stroke-width="1.2"/>
+    <path d="M0,0 L1440,0 L1440,18 L1350,28 L1260,14 L1150,24 L1020,10 L860,16 L720,8 L560,18 L410,12 L270,26 L140,16 L0,24 Z" fill="#02050d"/>
+    <!-- Glowing Blue Crystals -->
+    <polygon class="crystal" points="104,48 112,72 119,46" fill="#00e5ff"/>
+    <polygon class="crystal c2" points="295,40 301,62 308,42" fill="#38bdf8"/>
+    <polygon class="crystal" points="1130,36 1136,58 1143,38" fill="#38bdf8"/>
+    <polygon class="crystal c2" points="1314,48 1321,74 1329,50" fill="#00e5ff"/>
+  </svg>
+  <!-- Left & Right Cavern Rock Walls -->
+  <svg class="cave-side cave-left" viewBox="0 0 50 800" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,0 L28,0 L18,75 L34,155 L14,240 L26,330 L12,430 L30,520 L15,620 L32,710 L22,800 L0,800 Z" fill="#040915" stroke="rgba(0,229,255,0.16)" stroke-width="1.2"/>
+    <polygon class="crystal c2" points="18,150 38,158 18,167" fill="#00e5ff"/>
+    <polygon class="crystal" points="16,515 35,523 16,530" fill="#38bdf8"/>
+  </svg>
+  <svg class="cave-side cave-right" viewBox="0 0 50 800" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,0 L28,0 L18,75 L34,155 L14,240 L26,330 L12,430 L30,520 L15,620 L32,710 L22,800 L0,800 Z" fill="#040915" stroke="rgba(0,229,255,0.16)" stroke-width="1.2"/>
+    <polygon class="crystal" points="18,235 37,242 18,250" fill="#00e5ff"/>
+    <polygon class="crystal c2" points="17,614 36,622 17,630" fill="#38bdf8"/>
+  </svg>
+  <!-- Bottom Stalagmite Floor -->
+  <svg class="cave-bot" viewBox="0 0 1440 64" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,64 L0,24 L42,42 L88,12 L132,46 L186,28 L244,50 L315,36 L390,54 L480,44 L590,56 L720,48 L860,56 L980,42 L1080,52 L1175,30 L1245,48 L1310,16 L1365,44 L1410,22 L1440,34 L1440,64 Z" fill="#040915" stroke="rgba(0,229,255,0.2)" stroke-width="1.2"/>
+    <polygon class="crystal c2" points="82,24 88,6 94,26" fill="#00e5ff"/>
+    <polygon class="crystal" points="1304,28 1310,10 1316,28" fill="#38bdf8"/>
+  </svg>
+</div>
+
 <header>
   <nav class="nav-bar">
     <a href="#top" class="brand">
       <span class="brand-code">&lt;/&gt;</span>
       <span>Code<b>Fox</b></span>
+      <span class="den-tag">BLUEFOX'S DEN</span>
     </a>
     <ul class="nav-links">
-      <li><a href="#about">About</a></li>
+      <li><a href="#about">The Den</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#projects">Projects</a></li>
       <li><a href="#connect">Connect</a></li>
     </ul>
-    <button type="button" class="nav-cta" onclick="copyDiscord()">@hypothesiz</button>
+    <button type="button" class="nav-cta" onclick="copyDiscord()">🛡️ @hypothesiz</button>
   </nav>
 </header>
+
 <main id="top">
   <section class="hero">
-    <div>
-      <div class="pill"><span class="dot"></span><span>DEVELOPER // BUILDING ON THE EDGE</span></div>
-      <h1>Hey there —<br /><span class="grad">I am CodeFox.</span></h1>
-      <p class="lead">Full-stack developer, creative web engineer, and interactive tooling builder. I craft <strong>high-speed serverless web apps</strong>, custom proxy browsers, and zero-lag <strong>HTML5 &amp; WebGL game experiences</strong>.</p>
+    <div class="reveal">
+      <div class="pill-row">
+        <div class="pill"><span class="dot"></span><span>WELCOME TO THE BLUEFOX'S DEN</span></div>
+        <div class="pill mod-pill"><span>🛡️ DISCORD MOD</span></div>
+      </div>
+      <h1>Step inside —<br /><span class="grad">I am CodeFox.</span></h1>
+      <p class="lead">Welcome to my glowing cavern on the web. I'm a <strong>full-stack developer</strong>, <strong>Discord Mod</strong>, and creative builder crafting high-speed serverless apps, <strong>3D WebGL sims</strong>, and zero-lag HTML5 games.</p>
       <div class="actions">
         <a href="#projects" class="btn-p">Explore My Builds →</a>
-        <button type="button" class="btn-s" onclick="copyDiscord()">Discord: <strong>hypothesiz</strong></button>
+        <button type="button" class="btn-s" onclick="copyDiscord()">🛡️ Discord Mod: <strong>hypothesiz</strong></button>
       </div>
       <div class="stats">
         <div><span class="sv">3,718<span>+</span></span><span class="sl">Web Games Hub</span></div>
-        <div><span class="sv">60<span>fps</span></span><span class="sl">Canvas Physics</span></div>
+        <div><span class="sv">Mod<span>🛡️</span></span><span class="sl">Discord Community</span></div>
         <div><span class="sv">Edge<span>⚡</span></span><span class="sl">Vercel Deployed</span></div>
       </div>
     </div>
-    <div class="code-card">
+
+    <div class="code-card reveal d2">
       <div class="code-top">
         <div class="dots"><i style="background:#ff5f56"></i><i style="background:#ffbd2e"></i><i style="background:#27c93f"></i></div>
-        <span>codefox.profile.ts</span>
-        <span></span>
+        <span>bluefox-den/codefox.profile.ts</span>
+        <span>◆</span>
       </div>
       <div class="code-body">
-        <div><span class="cm">// Developer Profile</span></div>
-        <div><span class="ck">const</span> developer = {</div>
-        <div>&nbsp;&nbsp;name: <span class="cs">"CodeFox"</span>,</div>
-        <div>&nbsp;&nbsp;focus: [<span class="cs">"Full-Stack"</span>, <span class="cs">"Serverless"</span>, <span class="cs">"WebGL"</span>],</div>
+        <div><span class="cm">// Inside the BlueFox's Den</span></div>
+        <div><span class="ck">const</span> codefox = {</div>
+        <div>&nbsp;&nbsp;identity: <span class="cs">"I am CodeFox"</span>,</div>
+        <div>&nbsp;&nbsp;den: <span class="cs">"BlueFox's Den"</span>,</div>
+        <div>&nbsp;&nbsp;roles: [<span class="cs">"Developer"</span>, <span class="cp">"Discord Mod"</span>],</div>
         <div>&nbsp;&nbsp;projects: <span class="cn">3</span>,</div>
-        <div>&nbsp;&nbsp;status: <span class="cs">"Building cool things"</span></div>
+        <div>&nbsp;&nbsp;vibe: <span class="cs">"Chill, fast &amp; glowing blue"</span></div>
         <div>};</div>
       </div>
       <div class="id-box">
         <div class="id-r"><span>IDENTITY</span><span style="color:var(--ice)">I am CodeFox</span></div>
+        <div class="id-r"><span>ROLE</span><span style="color:#a5b4fc">🛡️ Discord Mod &amp; Dev</span></div>
         <div class="id-r"><span>GITHUB</span><a href="https://github.com/Code-Eason" target="_blank" rel="noopener">@Code-Eason ↗</a></div>
         <div class="id-r"><span>DISCORD</span><span style="color:var(--cyan)">@hypothesiz</span></div>
       </div>
     </div>
   </section>
+
   <section id="about">
-    <span class="eye">// 01. WHOAMI</span>
-    <h2 class="st">About CodeFox</h2>
-    <p class="ss">Turning ambitious ideas into snappy, self-contained web platforms — from serverless browser proxies to custom physics editors.</p>
+    <div class="cavern-div reveal"><span class="eye">◆ 01. ENTER THE DEN</span></div>
+    <h2 class="st reveal">About CodeFox</h2>
+    <p class="ss reveal">Deep inside the BlueFox's Den — turning ambitious ideas into smooth web platforms while keeping Discord communities safe, active, and chill.</p>
     <div class="grid2">
-      <div class="card">
-        <p>Hi, <strong>I am CodeFox</strong>! I am a developer obsessed with how far modern browsers can be pushed without heavy bloat. Whether it is architecting a multi-tab serverless proxy browser or writing a 60fps level editor from scratch, I love building things that feel instant and alive.</p>
-        <p>My work blends <strong>clean UI engineering</strong>, <strong>cloud edge functions</strong>, and <strong>interactive game tech</strong>.</p>
+      <div class="card reveal">
+        <p>Hi, <strong>I am CodeFox</strong>! Welcome to the <strong>BlueFox's Den</strong>. I'm a developer obsessed with pushing modern browsers to the limit — from multi-tab serverless proxy browsers and 60fps Canvas level editors to 3D flight simulators.</p>
+        <p>Outside of coding, I'm also a <strong>Discord Mod</strong> — helping moderate servers, keep chats welcoming, manage roles &amp; channels, and make sure everyone has a great time online.</p>
         <div class="tags">
-          <span class="tag">💠 I am CodeFox</span><span class="tag">🌐 Serverless Edge</span><span class="tag">🎮 HTML5 / WebGL</span>
+          <span class="tag">💠 I am CodeFox</span>
+          <span class="tag mod">🛡️ Discord Mod</span>
+          <span class="tag">🌐 Serverless Edge</span>
+          <span class="tag">🎮 HTML5 / WebGL</span>
         </div>
       </div>
-      <div class="term">
-        <div class="th"><div class="dots"><i style="background:#ff5f56"></i><i style="background:#ffbd2e"></i><i style="background:#27c93f"></i></div><span>codefox@vercel-edge: ~</span><span></span></div>
+      <div class="term reveal d1">
+        <div class="th"><div class="dots"><i style="background:#ff5f56"></i><i style="background:#ffbd2e"></i><i style="background:#27c93f"></i></div><span>codefox@bluefox-den: ~</span><span></span></div>
         <div class="tb" id="term-output">
-          <div class="tl"><span class="tp">codefox@web:~$</span> <span class="tc">whoami</span></div>
-          <div class="tl">💠 I am CodeFox — Full-Stack Builder, Proxy Architect &amp; Creative Coder.</div>
+          <div class="tl"><span class="tp">codefox@den:~$</span> <span class="tc">whoami</span></div>
+          <div class="tl">💠 I am CodeFox — Full-Stack Builder, 3D/WebGL Creator &amp; 🛡️ Discord Mod.</div>
         </div>
         <form class="tf" id="term-form" autocomplete="off">
-          <span class="tp">codefox@web:~$</span>
-          <input type="text" id="term-input" class="ti" placeholder="Type help, projects, skills, discord..." />
+          <span class="tp">codefox@den:~$</span>
+          <input type="text" id="term-input" class="ti" placeholder="Try: mod, den, projects, skills, discord..." />
         </form>
         <div class="chips">
           <button type="button" class="chip" onclick="runCmd('whoami')">whoami</button>
+          <button type="button" class="chip" onclick="runCmd('mod')">mod</button>
+          <button type="button" class="chip" onclick="runCmd('den')">den</button>
           <button type="button" class="chip" onclick="runCmd('projects')">projects</button>
-          <button type="button" class="chip" onclick="runCmd('skills')">skills</button>
           <button type="button" class="chip" onclick="runCmd('discord')">discord</button>
           <button type="button" class="chip" onclick="runCmd('clear')">clear</button>
         </div>
       </div>
     </div>
   </section>
+
   <section id="skills">
-    <span class="eye">// 02. ARSENAL</span>
-    <h2 class="st">Skills &amp; Tech Stack</h2>
+    <div class="cavern-div reveal"><span class="eye">◆ 02. DEN ARSENAL</span></div>
+    <h2 class="st reveal">Skills &amp; Roles</h2>
     <div class="grid3">
-      <div class="card"><h3>🎨 Frontend &amp; Creative</h3><p>Responsive glass UI and hardware-accelerated canvas rendering.</p><div class="tags"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span><span class="tag">Canvas</span><span class="tag">WebGL</span></div></div>
-      <div class="card"><h3>⚙️ Backend &amp; Edge</h3><p>Serverless APIs, HTTP proxy routing, and header rewriting.</p><div class="tags"><span class="tag">Node.js</span><span class="tag">Vercel Functions</span><span class="tag">Python</span><span class="tag">REST APIs</span></div></div>
-      <div class="card"><h3>🚀 Game &amp; Dev Tooling</h3><p>Custom level editors, real-time physics, and cloud CI/CD.</p><div class="tags"><span class="tag">Vercel CI/CD</span><span class="tag">Git &amp; GitHub</span><span class="tag">2D Physics</span><span class="tag">Level Editors</span></div></div>
+      <div class="card reveal"><h3>🎨 Frontend &amp; 3D Web</h3><p>Silky glass UI, hardware-accelerated Canvas physics, and 3D WebGL worlds.</p><div class="tags"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span><span class="tag">Canvas</span><span class="tag">WebGL</span></div></div>
+      <div class="card reveal d1"><h3>⚙️ Backend &amp; Edge</h3><p>Serverless APIs, HTTP proxy routing, header rewriting, and Vercel Edge deploys.</p><div class="tags"><span class="tag">Node.js</span><span class="tag">Vercel Functions</span><span class="tag">Python</span><span class="tag">REST APIs</span></div></div>
+      <div class="card reveal d2"><h3>🛡️ Discord Mod &amp; Tooling</h3><p>Community moderation, server safety, role setup, custom level editors &amp; CI/CD.</p><div class="tags"><span class="tag mod">Discord Mod</span><span class="tag mod">Community Safety</span><span class="tag">GitHub</span><span class="tag">Vercel CI/CD</span></div></div>
     </div>
   </section>
+
   <section id="projects">
-    <span class="eye">// 03. FEATURED WORK</span>
-    <h2 class="st">What I've Built</h2>
+    <div class="cavern-div reveal"><span class="eye">◆ 03. FEATURED BUILDS</span></div>
+    <h2 class="st reveal">Forged in the Den</h2>
     <div class="grid2">
-      <article class="card">
+      <article class="card reveal">
         <div class="phead"><span style="font-size:1.5rem">⚡</span><span class="pbadge">Full-Stack Web Hub</span></div>
-        <h3 style="margin-bottom:8px;font-family:'Space Grotesk',sans-serif;font-size:1.35rem">Paradox Web Hub</h3>
+        <h3 style="font-size:1.35rem">Paradox Web Hub</h3>
         <p>Full-stack web hub featuring a dark UI, built-in Multi-Tab Serverless Proxy Browser, custom Paradox Search, and 3,718+ playable HTML5/WebGL games.</p>
         <ul class="plist"><li>Multi-tab proxy browser on Vercel Serverless</li><li>Built-in search &amp; frame header rewriting</li><li>Stealth launcher &amp; SPA routing</li></ul>
         <div class="tags"><span class="tag">Node.js</span><span class="tag">Vercel Serverless</span><span class="tag">3,718+ Games</span></div>
       </article>
-      <article class="card">
+      <article class="card reveal d1">
         <div class="phead"><span style="font-size:1.5rem">🎮</span><span class="pbadge">Game Engine &amp; Studio</span></div>
-        <h3 style="margin-bottom:8px;font-family:'Space Grotesk',sans-serif;font-size:1.35rem">Geometry Dash Level Editor</h3>
+        <h3 style="font-size:1.35rem">Geometry Dash Level Editor</h3>
         <p>Standalone browser level creation studio and rhythm-platformer playtest engine with grid snapping, obstacle placement, and instant playtesting.</p>
         <ul class="plist"><li>Real-time 60fps HTML5 Canvas physics</li><li>Interactive grid editor + 1-click playtest</li><li>Zero external dependencies</li></ul>
         <div class="tags"><span class="tag">HTML5 Canvas</span><span class="tag">Custom Physics</span><span class="tag">Vanilla JS</span></div>
       </article>
-      <article class="card">
+      <article class="card reveal d2">
         <div class="phead"><span style="font-size:1.5rem">✈️</span><span class="pbadge">3D Simulation</span></div>
-        <h3 style="margin-bottom:8px;font-family:'Space Grotesk',sans-serif;font-size:1.35rem">Flight Simulator</h3>
+        <h3 style="font-size:1.35rem">Flight Simulator</h3>
         <p>Browser-based 3D flight simulator with realistic physics, terrain rendering, and smooth controls — all running in-browser on Vercel.</p>
         <ul class="plist"><li>Real-time 3D rendering &amp; flight physics</li><li>Keyboard &amp; mouse flight controls</li><li>Deployed on Vercel Edge</li></ul>
         <div class="tags"><span class="tag">WebGL / 3D</span><span class="tag">Flight Physics</span><span class="tag">Vercel</span></div>
@@ -212,15 +395,17 @@ footer{position:relative;z-index:1;border-top:1px solid rgba(56,189,248,.12);pad
       </article>
     </div>
   </section>
+
   <section id="connect">
-    <div class="cban">
+    <div class="cban reveal">
       <div>
-        <span class="eye">// 04. GET IN TOUCH</span>
-        <h2 class="st">Let's Build Something Cool</h2>
-        <p style="color:var(--sub);margin-bottom:18px">Want to collaborate on a web app, talk serverless architecture, or say hi to <strong>CodeFox</strong>? Reach out on Discord or GitHub!</p>
+        <div class="cavern-div"><span class="eye">◆ 04. VISIT THE DEN</span></div>
+        <h2 class="st">Hang Out or Build With Me</h2>
+        <p style="color:var(--sub);margin-bottom:20px">Want to collaborate on a web app, test a new game, or chat with <strong>CodeFox</strong>? Catch me moderating on Discord or shipping code on GitHub!</p>
         <a href="https://github.com/Code-Eason" target="_blank" rel="noopener" class="btn-s">GitHub (@Code-Eason) ↗</a>
       </div>
       <div class="dbox">
+        <div class="mod-badge">🛡️ DISCORD MOD</div>
         <div><small style="font-family:'JetBrains Mono',monospace;color:#a5b4fc">DISCORD USERNAME</small><div class="dhandle">hypothesiz</div></div>
         <div style="display:flex;gap:10px;flex-wrap:wrap">
           <button type="button" class="dbtn" id="cbtn" onclick="copyDiscord()">Copy Username</button>
@@ -230,26 +415,33 @@ footer{position:relative;z-index:1;border-top:1px solid rgba(56,189,248,.12);pad
     </div>
   </section>
 </main>
-<footer>Crafted by <strong style="color:var(--cyan)">CodeFox</strong> (<code>@hypothesiz</code>) • Deployed on <strong style="color:var(--cyan)">Vercel</strong></footer>
+
+<footer>Welcome to the <strong style="color:var(--cyan)">BlueFox's Den</strong> • Crafted by <strong style="color:var(--cyan)">CodeFox</strong> (🛡️ Discord Mod <code>@hypothesiz</code>) • Deployed on <strong style="color:var(--cyan)">Vercel</strong></footer>
 <div id="toast" class="toast">✔ Copied Discord username: <strong>hypothesiz</strong></div>
+
 <script>
 let tmr=null;
 function copyDiscord(){
   if(navigator.clipboard)navigator.clipboard.writeText("hypothesiz").catch(()=>{});
-  const b=document.getElementById("cbtn");if(b){b.textContent="Copied @hypothesiz!";setTimeout(()=>b.textContent="Copy Username",2200);}
-  const t=document.getElementById("toast");t.classList.add("show");clearTimeout(tmr);tmr=setTimeout(()=>t.classList.remove("show"),2600);
+  const b=document.getElementById("cbtn");
+  if(b){b.textContent="Copied @hypothesiz!";setTimeout(()=>b.textContent="Copy Username",2200);}
+  const t=document.getElementById("toast");
+  t.classList.add("show");clearTimeout(tmr);tmr=setTimeout(()=>t.classList.remove("show"),2600);
 }
+
 const out=document.getElementById("term-output"),inp=document.getElementById("term-input");
 const CMDS={
-  help:()=>"Commands: whoami, projects, skills, discord, clear",
-  whoami:()=>"💠 I am CodeFox! Full-stack builder, serverless proxy architect & WebGL creator.",
-  projects:()=>"1. ⚡ Paradox Web Hub (3,718+ games + proxy browser)\n2. 🎮 Geometry Dash Level Editor\n3. ✈️ Flight Simulator (3D browser flight sim)",
-  skills:()=>"Frontend: HTML5, CSS3, JS, Canvas, WebGL | Backend: Node.js, Vercel Functions, Python",
-  discord:()=>{copyDiscord();return "💬 Discord: hypothesiz (copied!)";}
+  help:()=>"Commands: whoami, mod, den, projects, skills, discord, clear",
+  whoami:()=>"💠 I am CodeFox! Full-stack builder, WebGL creator & 🛡️ Discord Mod.",
+  mod:()=>"🛡️ Discord Mod — Keeping servers chill, safe & organized. Ping @hypothesiz!",
+  den:()=>"🌌 You're inside the BlueFox's Den — bioluminescent crystals, zero-lag code & good vibes.",
+  projects:()=>"1. ⚡ Paradox Web Hub (3,718+ games + proxy browser)\n2. 🎮 Geometry Dash Level Editor\n3. ✈️ Flight Simulator (codefox-flight-sim.vercel.app)",
+  skills:()=>"Frontend: HTML5, CSS3, JS, Canvas, WebGL | Backend: Node.js, Vercel Functions, Python | Role: 🛡️ Discord Mod",
+  discord:()=>{copyDiscord();return "💬 Discord Mod: hypothesiz (copied!)";}
 };
 function addL(txt,cmd){
   const d=document.createElement("div");d.className="tl";
-  d.textContent=cmd?"codefox@web:~$ "+txt:txt;
+  d.textContent=cmd?"codefox@den:~$ "+txt:txt;
   out.appendChild(d);out.scrollTop=out.scrollHeight;
 }
 function runCmd(raw){
@@ -258,12 +450,47 @@ function runCmd(raw){
   addL(raw,true);addL(CMDS[c]?CMDS[c]():"Unknown command. Type help.");
 }
 document.getElementById("term-form").addEventListener("submit",e=>{e.preventDefault();runCmd(inp.value);inp.value="";});
-const cv=document.getElementById("ember-canvas"),cx=cv.getContext("2d");
-function rs(){cv.width=innerWidth;cv.height=innerHeight;}addEventListener("resize",rs);rs();
-const pts=Array.from({length:40},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*2+.6,vx:(Math.random()-.5)*.28,vy:-Math.random()*.4-.12,a:Math.random()*.6+.2}));
+
+/* Smooth Scroll Reveal */
+const io=new IntersectionObserver(es=>{
+  for(const e of es){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}
+},{threshold:.12,rootMargin:"0px 0px -30px 0px"});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+
+/* Smooth Card Spotlight Tracking */
+document.querySelectorAll(".card,.code-card").forEach(el=>{
+  el.addEventListener("pointermove",e=>{
+    const r=el.getBoundingClientRect();
+    el.style.setProperty("--mx",(e.clientX-r.left)+"px");
+    el.style.setProperty("--my",(e.clientY-r.top)+"px");
+  });
+});
+
+/* Bioluminescent Den Spirit Fireflies Canvas */
+const cv=document.getElementById("den-canvas"),cx=cv.getContext("2d");
+let mx=0,my=0,tx=0,ty=0;
+function rs(){cv.width=innerWidth;cv.height=innerHeight;}
+addEventListener("resize",rs);rs();
+addEventListener("pointermove",e=>{tx=(e.clientX/innerWidth-.5)*22;ty=(e.clientY/innerHeight-.5)*16;});
+const pts=Array.from({length:52},()=>({
+  x:Math.random()*cv.width,y:Math.random()*cv.height,
+  r:Math.random()*2.3+.7,vx:(Math.random()-.5)*.22,vy:-Math.random()*.32-.08,
+  a:Math.random()*.55+.2,ph:Math.random()*6.28,sp:Math.random()*.02+.008
+}));
 (function draw(){
+  mx+=(tx-mx)*.04;my+=(ty-my)*.04;
   cx.clearRect(0,0,cv.width,cv.height);
-  for(const p of pts){p.x+=p.vx;p.y+=p.vy;if(p.y<-10)p.y=cv.height+10;cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.28);cx.fillStyle="rgba(0,229,255,"+p.a+")";cx.fill();}
+  for(const p of pts){
+    p.ph+=p.sp;p.x+=p.vx+Math.sin(p.ph)*.18;p.y+=p.vy;
+    if(p.y<-14){p.y=cv.height+14;p.x=Math.random()*cv.width;}
+    if(p.x<-14)p.x=cv.width+14;if(p.x>cv.width+14)p.x=-14;
+    const gx=p.x+mx*(p.r*.35),gy=p.y+my*(p.r*.35),al=p.a*(.65+.35*Math.sin(p.ph));
+    const g=cx.createRadialGradient(gx,gy,0,gx,gy,p.r*4.2);
+    g.addColorStop(0,"rgba(186,230,253,"+al+")");
+    g.addColorStop(.4,"rgba(0,229,255,"+(al*.55)+")");
+    g.addColorStop(1,"rgba(0,229,255,0)");
+    cx.fillStyle=g;cx.beginPath();cx.arc(gx,gy,p.r*4.2,0,6.28);cx.fill();
+  }
   requestAnimationFrame(draw);
 })();
 </script>
