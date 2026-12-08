@@ -394,6 +394,7 @@ footer{position:relative;z-index:10;border-top:1px solid rgba(56,189,248,.14);pa
           <button type="button" class="chip" onclick="runCmd('mod')">mod</button>
           <button type="button" class="chip" onclick="runCmd('den')">den</button>
           <button type="button" class="chip" onclick="runCmd('pulse')">pulse</button>
+          <button type="button" class="chip" onclick="runCmd('matrix')">matrix</button>
           <button type="button" class="chip" onclick="runCmd('projects')">projects</button>
           <button type="button" class="chip" onclick="runCmd('clear')">clear</button>
         </div>
@@ -510,8 +511,19 @@ document.querySelectorAll(".card,.code-card,.cban").forEach(el=>{
 
 /* Multi-Layer Bioluminescent Den Canvas (behind all text) */
 const cv=document.getElementById("den-canvas"),cx=cv.getContext("2d");
-let mx=0,my=0,tx=0,ty=0,pmx=-999,pmy=-999,t=0;
-function rs(){cv.width=innerWidth;cv.height=innerHeight;}
+let mx=0,my=0,tx=0,ty=0,pmx=-999,pmy=-999,t=0,mtxBoost=false;
+const MCHARS="01{}<>/=λ◆アイウエオカキクケコCODEFOX";
+let mCols=[];
+function initMatrix(){
+  const step=28,n=Math.ceil(cv.width/step);
+  mCols=Array.from({length:n},(_,i)=>({
+    x:i*step+8,y:Math.random()*cv.height-cv.height,
+    vy:1.1+Math.random()*1.9,len:9+Math.floor(Math.random()*10),
+    chars:Array.from({length:20},()=>MCHARS[Math.floor(Math.random()*MCHARS.length)]),
+    tick:0
+  }));
+}
+function rs(){cv.width=innerWidth;cv.height=innerHeight;initMatrix();}
 addEventListener("resize",rs);rs();
 
 const pts=Array.from({length:58},()=>({
@@ -533,11 +545,12 @@ addEventListener("pointerdown",e=>spawnRing(e.clientX,e.clientY,150),{passive:tr
 /* Interactive Terminal */
 const out=document.getElementById("term-output"),inp=document.getElementById("term-input");
 const CMDS={
-  help:()=>"Commands: whoami, mod, den, pulse, projects, skills, discord, clear",
+  help:()=>"Commands: whoami, mod, den, pulse, matrix, projects, skills, discord, clear",
   whoami:()=>"💠 I am CodeFox! Full-stack builder, WebGL creator & 🛡️ Discord Mod.",
   mod:()=>"🛡️ Discord Mod — Keeping servers chill, safe & organized. Ping @hypothesiz!",
   den:()=>"🌌 You're inside the BlueFox's Den — bioluminescent crystals, cave mist & good vibes.",
   pulse:()=>{triggerPulse();return "⚡ Cavern spirit pulse emitted across the Den!";},
+  matrix:()=>{mtxBoost=!mtxBoost;triggerPulse();return mtxBoost?"🟩 Matrix Overdrive ENGAGED — blue code rain boosted!":"💠 Matrix rain returned to chill Den mode.";},
   projects:()=>"1. ⚡ Paradox Web Hub (3,718+ games + proxy browser)\n2. 🎮 Geometry Dash Level Editor\n3. ✈️ Flight Simulator (codefox-flight-sim.vercel.app)\n4. 🚢 Grand Maritime Ship Simulator (grand-maritime-ship-sim.vercel.app)",
   skills:()=>"Frontend: HTML5, CSS3, JS, Canvas, WebGL | Backend: Node.js, Vercel Functions, Python | Role: 🛡️ Discord Mod",
   discord:()=>{copyDiscord();return "💬 Discord Mod: hypothesiz (copied!)";}
@@ -557,6 +570,24 @@ document.getElementById("term-form").addEventListener("submit",e=>{e.preventDefa
 (function draw(){
   t+=.008;mx+=(tx-mx)*.04;my+=(ty-my)*.04;
   cx.clearRect(0,0,cv.width,cv.height);
+
+  /* 0. BlueFox Matrix Code Rain (strictly behind all text & cards) */
+  cx.font="500 13px 'JetBrains Mono', monospace";
+  const mMult=mtxBoost?1.9:1,mAlpha=mtxBoost?1.55:1;
+  for(const c of mCols){
+    c.y+=c.vy*mMult;c.tick++;
+    if(c.tick%7===0){c.chars[Math.floor(Math.random()*c.len)]=MCHARS[Math.floor(Math.random()*MCHARS.length)];}
+    for(let k=0;k<c.len;k++){
+      const cy=c.y-k*16;
+      if(cy<-16||cy>cv.height+16)continue;
+      const fade=(1-k/c.len);
+      cx.fillStyle=k===0
+        ?"rgba(186,230,253,"+Math.min(.55,.34*mAlpha)+")"
+        :"rgba(0,229,255,"+Math.min(.32,(fade*.17*mAlpha))+")";
+      cx.fillText(c.chars[k],c.x,cy);
+    }
+    if(c.y-c.len*16>cv.height){c.y=-Math.random()*240;c.vy=1.1+Math.random()*1.9;}
+  }
 
   /* 1. Soft Bioluminescent Cave Aurora Mist */
   for(let k=0;k<2;k++){
